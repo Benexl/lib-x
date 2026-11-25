@@ -1555,13 +1555,19 @@ preview_fzf() {
 _preview_rofi() {
   local title
   local cover
+  local link
 
   while IFS= read -r line; do
     case "$line" in
     id*)
       eval "$line"
       if [ "$CONFIG_PREVIEW_ENABLE" = "true" ]; then
-        printf '%s\0icon\x1f%s\n' "$title" "$cover"
+        link=""
+        if [ -n "$id" ]; then
+          link="$CLI_FETCH_CACHE_DIR/images/$id.png"
+          [ -s "$link" ] || link=""
+        fi
+        printf '%s\0icon\x1f%s\n' "$title" "${link:-$cover}"
       else
         printf '%s\n' "$title"
       fi
@@ -1945,6 +1951,35 @@ def escape:
 ] | join(";")
 '
 
+# Recreate comma-free cover links in the fetch cache dir. Rofi (and other
+# launchers) split dmenu icon values on commas and calibre cover paths
+# commonly contain them, so rofi cannot read the real paths; the links in
+# $CLI_FETCH_CACHE_DIR/images are named by book id and are what it reads.
+_calibre_generate_cover_links() {
+  local cached_fetch
+  local line
+  local id
+  local cover
+  local link
+
+  cached_fetch="$1"
+  [ -s "$cached_fetch" ] || return
+  mkdir -p "$CLI_FETCH_CACHE_DIR/images" 2>/dev/null
+
+  while IFS= read -r line; do
+    case "$line" in
+    id*)
+      eval "$line"
+      [ -n "$cover" ] || continue
+      link="$CLI_FETCH_CACHE_DIR/images/$id.png"
+      if [ -s "$cover" ] && { [ ! -e "$link" ] || [ "$(readlink "$link" 2>/dev/null)" != "$cover" ]; }; then
+        ln -sf "$cover" "$link" 2>/dev/null
+      fi
+      ;;
+    esac
+  done <"$cached_fetch"
+}
+
 __fetch_calibre_db_all() {
   _fetch_calibre_db | jq -r --arg exclude "$1" --arg sort_by "$2" "
     if \$exclude != \"\" then
@@ -1985,6 +2020,7 @@ _fetch_calibre_db_all() {
       _ui_notify_critical "$TXT_FAILED_TO_FETCH: ALL"
     fi
   fi
+  _calibre_generate_cover_links "$cached_fetch"
   cat "$cached_fetch"
 }
 

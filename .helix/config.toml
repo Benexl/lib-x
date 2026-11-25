@@ -1,2 +1,3 @@
 [keys.normal.space]
 "!" = ":run-shell-command just run-rofi"
+"@" = ":run-shell-command just run"

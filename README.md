@@ -121,11 +121,18 @@
 
 ### Universal Installation
 
-Ensure `~/.local/bin` exists and is added to your system's `$PATH`.
+This installs the current script from the default branch. Make sure `~/.local/bin` is on your `PATH`.
 
 ```bash
-curl -sL "https://github.com/Benexl/lib-x/releases/download/v0.5.0/lib-x" -o ~/.local/bin/lib-x
-chmod +x ~/.local/bin/lib-x
+(
+  set -e
+  mkdir -p "$HOME/.local/bin"
+  tmp="$(mktemp "$HOME/.local/bin/.lib-x.XXXXXX")"
+  trap 'rm -f "$tmp"' EXIT
+  curl -fL 'https://raw.githubusercontent.com/Benexl/lib-x/main/lib-x' -o "$tmp"
+  chmod +x "$tmp"
+  mv -f "$tmp" "$HOME/.local/bin/lib-x"
+)
 ```
 
 _To uninstall, just run: `rm ~/.local/bin/lib-x`_, then to remove its related data folders `rm -r ~/.config/lib-x` and `rm -r ~/.cache/lib-x`.

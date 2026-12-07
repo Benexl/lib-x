@@ -15,28 +15,13 @@
 
 [lib-x demo](https://github.com/user-attachments/assets/placeholder-for-your-demo-video.webm)
 
-<details>
-<summary><b>View Demos & Previews</b></summary>
-
-**Full Demo:**
-
-[lib-x-full-github-demo.webm](https://github.com/user-attachments/assets/placeholder-for-your-demo-video.webm)
-
-**Previews:**
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/placeholder-image-1" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/placeholder-image-2" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/placeholder-image-3" />
-
-</details>
-
 ## Table of Contents
 
 - [Features](#features)
 - [Installation](#installation)
   - [Prerequisites](#prerequisites)
-  - [Universal Installation](#universal-installation)
-  - [Platform-Specific Instructions](#platform-specific-instructions)
+  - [Install with curl](#install-with-curl)
+  - [Install with git](#install-with-git)
 - [Usage](#usage)
   - [Quick Start](#quick-start)
   - [Command-Line Options](#command-line-options)
@@ -50,14 +35,14 @@
 - [Extensions](#extensions)
 - [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
 - [Contribution](#contribution)
-- [Support](#support)
+- [Supporting the Project](#supporting-the-project)
 
 ## Features
 
-- **Multiple Launcher Support**: Browse with `fzf`, `rofi`, or `gum`, all supporting rich previews.
+- **Multiple Launcher Support**: Browse with `fzf`, `rofi`, or `gum`. `fzf` and `rofi` support rich metadata/cover previews; `gum` provides styled TUI flows.
 - **Deep Calibre Integration**: Interface securely with your library via `calibredb`. Supports both native and **Flatpak** Calibre installations automatically.
-- **Search & Filter**: Search books using Calibre's native syntax, or browse directly by Authors, Series, Tags, Formats, Languages, Ratings, Publishers, and Identifiers.
-- **Full Text Search (FTS)**: Search inside the actual content of your books using Calibre's FTS engine. Manage the FTS index (enable, disable, reindex) directly from the Miscellaneous menu.
+- **Search & Filter**: Search books using Calibre's native syntax, or browse directly by Authors, Series, Tags, Formats, Languages, Ratings, Publishers, and Identifiers — from the menus or with the matching `--author`, `--series`, `--tag`, etc. flags.
+- **Full Text Search (FTS)**: Search inside the actual content of your books using Calibre's FTS engine. Manage the FTS index (enable, disable, reindex) from the Miscellaneous menu or directly with `--fts-index`.
 - **Search History**: Automatically tracks your past search queries for quick recall. Shared across both regular search and FTS search.
 - **Personal Reading Lists**: Track your reading journey with built-in user lists (Reading, Paused, Planning, Re-reading, Completed, Dropped, Docs).
 - **Extensive Book Actions**: Directly from the terminal:
@@ -69,21 +54,21 @@
   - Open in Calibre's GUI Viewer (`ebook-viewer`)
   - Drop into a stateful interactive shell
 - **Smart Format Picker**: When a book has multiple formats, choose the right one to read — or set `CONFIG_PREFERRED_BOOK_FMT` / `LIB_X_PREFERRED_BOOK_FMT` to skip the prompt and always read your preferred format directly.
-- **Bulk Add Books**: Seamlessly add books from files or folders (integrates with `fzf` or `yazi` as a file chooser).
+- **Bulk Add Books**: Seamlessly add books from files or folders via the menus or `--add-books` / `--add-books-from-folder` (integrates with `fzf` or `yazi` as a file chooser).
 - **Theming & Styling**: Theming support through `.theme` extensions with Tokyo Night as the default theme.
 - **Multi-language Support**: Loadable language files (`.lang`) to localize UI prompts and messages.
 - **Cover Art Previews**: High-quality book cover image rendering directly in the terminal using `chafa`, `icat`, or `imgcat`.
 - **Custom Readers**: Map specific formats (e.g., EPUB, PDF) to your preferred CLI/GUI reading apps.
-- **Scriptable Shortcuts**: Bypass menus and jump straight to specific lists, searches, or actions using direct command-line flags — combinable with `--book-skip`, `--book-exit`, and `--cmd-exit` for fully headless scripting.
+- **Scriptable Shortcuts**: Bypass menus and jump straight to specific lists, categories, searches (including FTS), or actions using direct command-line flags — combinable with `--book-skip`, `--book-exit`, and `--cmd-exit` for fully headless scripting.
 - **Direct List Management**: Add/remove books to your reading lists directly from the command line (`--add-to-reading`, `--add-to-completed`, etc.).
 - **Dropped Book Filtering**: Automatically hides dropped books from all menus by default (`CONFIG_FILTER_DROPPED`).
 - **Stateful Sub-Shell Execution**: Drop into a shell (or run `--shell-exec`) pre-loaded with environment variables of your currently selected book for custom scripting or manual database interactions.
 - **Extensible fzf Keybindings**: Ship with built-in binds (`alt-e`, `alt-m`, `alt-r`, `alt-v`) that run book actions straight from the results list, and are fully overridable via `CONFIG_FZF_OPTS`.
 - **Desktop Integration**: Generate a `.desktop` file to launch natively from application menus (Linux).
-- **Cache Management**: Automatically caches your Calibre database as JSON for lightning-fast speeds, cleaning up stale previews and data automatically (Default: 7 days).
+- **Cache Management**: Automatically caches your Calibre database as JSON for lightning-fast speeds and cleans up stale preview scripts automatically (default: 7 days).
 - **OS Support**: Works across Linux, macOS, Windows (via WSL/MSYS/Cygwin), and Android (Termux).
 - **Auto-Updater**: Secure update checker that pulls the latest version from GitHub and shows you the diff before applying.
-- **Shell Completions**: Includes tab completions for `fish`, `bash`, and `zsh` covering flags, custom categories, and book sorting options.
+- **Shell Completions**: Ships with Fish completions covering flags, dynamic categories, and book sorting options. (Bash and Zsh generators are placeholders for now.)
 
 ## Installation
 
@@ -91,8 +76,6 @@
 ![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=white)
-![NixOS](https://img.shields.io/badge/NixOS-5277C3?style=flat-square&logo=nixos&logoColor=white)
 
 ### Prerequisites
 
@@ -119,7 +102,7 @@
 
 ---
 
-### Universal Installation
+### Install with curl
 
 Ensure `~/.local/bin` exists and is added to your system's `$PATH`.
 
@@ -132,57 +115,18 @@ _To uninstall, just run: `rm ~/.local/bin/lib-x`_, then to remove its related da
 
 ---
 
-### Platform-Specific Instructions
+### Install with git
 
-Note: I am not the one who maintains any of these packages and you should probably turn off auto updates in `lib-x` if using them.
-
-<details>
-<summary><b>Arch Linux (AUR)</b></summary>
+Clone the repository and install the `lib-x` script into your `$PATH`:
 
 ```bash
-yay -S lib-x-git
-
-# or if you prefer paru
-
-paru -S lib-x-git
+git clone https://github.com/Benexl/lib-x.git
+cd lib-x
+mkdir -p ~/.local/bin
+install -m 755 lib-x ~/.local/bin/lib-x
 ```
 
-</details>
-
-<details>
-<summary><b>Nix / NixOS</b></summary>
-
-**1. Imperative:**
-
-```bash
-nix profile install github:Benexl/lib-x
-```
-
-**2. Declarative:**
-First, add the repository to your `flake.nix` inputs:
-
-```nix
-inputs = {
-  nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-  lib-x = {
-    url = "github:Benexl/lib-x";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-}
-```
-
-- **For system-wide installation** (in `configuration.nix`):
-
-  ```nix
-  environment.systemPackages = [ inputs.lib-x.packages."${system}".default ];
-  ```
-
-- **For user-level installation** (via Home Manager in `home.nix`):
-  ```nix
-  home.packages = [ inputs.lib-x.packages."${system}".default ];
-  ```
-
-</details>
+You can also run it directly from the clone with `./lib-x`. To update, run `git pull` in the cloned repository and reinstall the script.
 
 ## Usage
 
@@ -192,6 +136,8 @@ You can opt to either use it via interactive menus or command-line shortcuts for
 lib-x [OPTIONS]
 lib-x completions [--fish | --bash | --zsh | --help]
 ```
+
+> **Note:** Only `--fish` completions are implemented. `--bash` and `--zsh` currently print a placeholder message.
 
 ### Quick Start
 
@@ -203,12 +149,11 @@ lib-x
 
 ---
 
-### Command‑Line Options
+### Command-Line Options
 
 #### Search & Sort
 
 - `-s, --search <term>` : Prompt for (or immediately execute) a book search.
-- `--search-title <term>` : Search for a book by exact title (literal match, not regex).
 - `-S, --sort-by <field>` : Sort the books by a specific field (e.g., `author`, `size`, `timestamp`). Append `_asc` for ascending order (default is descending).
 - `-r, --no-of-random-books <num>` : Display a specific number of random books from your library.
 
@@ -226,7 +171,29 @@ All these options can be paired with `--cmd-exit` (`-ce`) so that backing out of
 - `--dropped` : Open dropped/abandoned books.
 - `--all` : Browse your entire Calibre library directly.
 - `--random` : Browse random books directly.
-- `--misc` : Open the miscellaneous menu (Sync, Add books, FTS).
+- `--misc` (`--miscellaneous`) : Open the miscellaneous menu (Sync, Add books, FTS).
+
+#### Browse by Category (Skip category menus)
+
+These flags open the matching category list directly and can optionally jump to a specific entry.
+
+- `--series <name>` : Browse books in a specific series.
+- `--author <name>` : Browse books by a specific author.
+- `--tag <name>` : Browse books with a specific tag.
+- `--format <name>` : Browse books in a specific format.
+- `--language <name>` : Browse books in a specific language.
+- `--rating <value>` : Browse books with a specific rating.
+- `--publisher <name>` : Browse books from a specific publisher.
+- `--identifier <name>` : Browse books with a specific identifier.
+
+#### Miscellaneous Shortcuts (Skip the Miscellaneous menu)
+
+- `--search-title <term>` : Search for a book by exact title (literal, case-insensitive match).
+- `--fts-search <term>` : Run a Full Text Search query directly.
+- `--fts-index <action>` : Manage the FTS index. Actions: `status`, `enable`, `disable`, `reindex`, `reindex-wait`.
+- `--add-books <path>` : Add a book file to the library.
+- `--add-books-from-folder <dir>` : Add all books from a folder to the library.
+- `--sync` : Rebuild/sync the cached Calibre database and categories.
 
 #### Book Action Shortcuts (Skip the media action menu)
 
@@ -272,11 +239,12 @@ These shortcuts add the selected book directly to a specific list, bypassing the
 
 Note: You can find preconfigured rofi themes in the GitHub repo to elevate the desktop app experience!
 
-- `--rofi-theme-main <path>`
+- `--rofi-theme-main <path>` (alias: `--rofi-theme`)
 - `--rofi-theme-preview <path>`
 - `--rofi-theme-prompt <path>`
 - `--rofi-theme-confirm <path>`
-- `--rofi-theme-pager <path>`
+
+> The pager theme has no CLI flag; set `CONFIG_ROFI_THEME_PAGER` in the config file instead.
 
 #### Others
 
@@ -295,6 +263,8 @@ Note: You can find preconfigured rofi themes in the GitHub repo to elevate the d
 
 Almost all CLI options can be permanently set in `~/.config/lib-x/config` or overridden using environment variables.
 
+Every configuration variable below can be overridden with an environment variable by replacing the `CONFIG_` prefix with `LIB_X_` (for example, `CONFIG_PREVIEW_ENABLE` → `LIB_X_PREVIEW_ENABLE`). Commonly used overrides include:
+
 - `LIB_X_LAUNCHER` (e.g., `fzf`, `rofi`, `gum`)
 - `LIB_X_CALIBRE_LIBRARY_PATH` (e.g., `$HOME/Documents/Calibre Library`)
 - `LIB_X_PREVIEW_ENABLE` (`true` or `false`)
@@ -304,6 +274,14 @@ Almost all CLI options can be permanently set in `~/.config/lib-x/config` or ove
 - `LIB_X_SORT_BY` (e.g., `author`, `size_asc`, `pubdate`)
 - `LIB_X_FILTER_DROPPED` (`true` or `false` — hides dropped books from all menus)
 - `LIB_X_SEARCH_HISTORY_ENABLE` (`true` or `false`)
+- `LIB_X_RECENT_BOOKS_UPDATE` (`true` or `false`)
+- `LIB_X_CACHE_RETENTION_DAYS` (number of days before cached previews are cleaned)
+- `LIB_X_AUTOLOADED_EXTENSIONS` (comma-separated extension script names)
+- `LIB_X_UPDATE_CHECK` (`true` or `false`)
+- `LIB_X_COLORS_ENABLE` (`true` or `false`)
+- `LIB_X_EDITOR` (text editor command)
+- `LIB_X_TERMINAL_EXEC` (terminal emulator command)
+- `LIB_X_NOTIFICATION_DURATION` (seconds)
 - `LIB_X_READER` (e.g., `epub:zathura,pdf:evince`)
 - `LIB_X_PREFERRED_BOOK_FMT` (e.g., `epub`, `pdf`)
 
@@ -424,6 +402,29 @@ lib-x --reading-list --cmd-exit
 lib-x -s "Isaac Asimov" --cmd-exit
 ```
 
+**Jump straight to an author, series, or tag**
+
+```bash
+lib-x --author "Isaac Asimov" --cmd-exit
+lib-x --series "Foundation" --cmd-exit
+lib-x --tag "sci-fi" --cmd-exit
+```
+
+**Search inside book contents (Full Text Search)**
+
+```bash
+lib-x --fts-search "quantum mechanics" --cmd-exit
+lib-x --fts-index status
+```
+
+**Add books or sync the cache from the command line**
+
+```bash
+lib-x --add-books ~/Downloads/book.epub --cmd-exit
+lib-x --add-books-from-folder ~/Downloads/books --cmd-exit
+lib-x --sync --cmd-exit
+```
+
 **Create a desktop entry**
 
 ```bash
@@ -437,6 +438,8 @@ lib-x completions --fish > ~/.config/fish/completions/lib-x.fish
 ```
 
 ## Configuration
+
+### Configuration File Location
 
 By default, the main configuration file is located at:
 
@@ -497,11 +500,18 @@ lib-x --edit-config
 | `CONFIG_SEARCH_HISTORY_ENABLE` | `true`  | Save local search history to track and quickly recall past queries (shared across search and FTS). |
 | `CONFIG_RECENT_BOOKS_UPDATE`   | `true`  | Automatically log opened books to the "Recent" list.                                   |
 | `CONFIG_RECENT_BOOKS_LIMIT`    | `30`    | Number of books to keep in the recent history list.                                    |
-| `CONFIG_CACHE_RETENTION_DAYS`  | `7`     | Auto-clean stale preview images and shell scripts older than this duration.            |
+| `CONFIG_CACHE_RETENTION_DAYS`  | `7`     | Auto-clean stale preview cache scripts older than this duration.                       |
+
+#### Extensions & Updates
+
+| Variable                       | Default | Description                                                        |
+| :----------------------------- | :------ | :----------------------------------------------------------------- |
+| `CONFIG_AUTOLOADED_EXTENSIONS` | `""`    | Comma-separated extension script names to source automatically.    |
+| `CONFIG_UPDATE_CHECK`          | `true`  | Periodically check GitHub for a new version on startup.            |
 
 #### Fzf, Gum, and Rofi
 
-*(Note: Advanced Fzf and Gum styling parameters are also exposed in the config file. See the generated config file for full default strings).*
+_(Note: Advanced Fzf and Gum styling parameters are also exposed in the config file. See the generated config file for full default strings)._
 
 | Variable                    | Default        | Description                                                                 |
 | :-------------------------- | :------------- | :-------------------------------------------------------------------------- |
@@ -526,21 +536,28 @@ lib-x --edit-config
 
 Navigate to **Miscellaneous > Full Text Search** from the main menu, or use the **Miscellaneous > Manage FTS Index** submenu to control the index.
 
+FTS is also available directly from the command line:
+
+```bash
+lib-x --fts-search "your query"
+lib-x --fts-index status
+```
+
 ### FTS Index Management
 
-Before using FTS, you need to enable and build the index. From the **Manage FTS Index** submenu, you can:
+Before using FTS, you need to enable and build the index. From the **Manage FTS Index** submenu (or with `--fts-index <action>`), you can:
 
-| Action                          | Description                                                        |
-| :------------------------------ | :----------------------------------------------------------------- |
-| **Show Indexing Status**        | View the current state of the FTS index.                           |
-| **Enable FTS Indexing**         | Enable the FTS index for your library.                             |
-| **Disable FTS Indexing**        | Disable the FTS index.                                             |
-| **Re-index Library**            | Start re-indexing the library in the background.                   |
-| **Re-index Library (wait)**     | Re-index and block until the process completes.                    |
+| Action                          | CLI value        | Description                                      |
+| :------------------------------ | :--------------- | :----------------------------------------------- |
+| **Show Indexing Status**        | `status`         | View the current state of the FTS index.         |
+| **Enable FTS Indexing**         | `enable`         | Enable the FTS index for your library.           |
+| **Disable FTS Indexing**        | `disable`        | Disable the FTS index.                           |
+| **Re-index Library**            | `reindex`        | Start re-indexing the library in the background. |
+| **Re-index Library (wait)**     | `reindex-wait`   | Re-index and block until the process completes.  |
 
 ### Searching
 
-Once the index is enabled, select **Full Text Search** from the Miscellaneous menu. You will be prompted to enter a search query. Results are presented in the same book explorer UI as all other searches.
+Once the index is enabled, select **Full Text Search** from the Miscellaneous menu, or run `lib-x --fts-search "<query>"`. Results are presented in the same book explorer UI as all other searches.
 
 FTS queries support Calibre's full text search syntax. See the [Calibre manual](https://manual.calibre-ebook.com/gui.html#full-text-search) for details on query syntax.
 
@@ -552,117 +569,9 @@ FTS queries support Calibre's full text search syntax. See the [Calibre manual](
 Extensions are standard shell scripts loaded from `~/.config/lib-x/extensions/`.
 
 - **Languages:** Add localizations by editing `langs/default.lang` (e.g., swap out `TXT_MENU_MAIN_SEARCH="Search"` to your native language).
-- **Themes:** Tweak terminal colors by editing `themes/default.theme` (defines `$THEME_HEADER_COLOR`, `$THEME_FZF_ICON_COLOR_PRIMARY`, etc.).
-- **Autoloading:** Add any custom `.sh` script names to `CONFIG_AUTOLOADED_EXTENSIONS="custom.sh"` to have them sourced at runtime.
-
-## Frequently Asked Questions (FAQ)
-
-<details>
-<summary><b>Reporting Bugs</b></summary>
-<br>
-
-`lib-x` is a wrapper around the powerful `calibredb` command-line utility. 
-Before opening an issue, check if the underlying issue is Calibre related:
-- **Database syncing / Book adding fails:** Ensure `calibredb` works directly from your terminal. 
-- **Metadata parsing or navigation logic fails:** This is handled by `lib-x`. Please open an issue!
-
-</details>
-
-<details>
-<summary><b>Where is my Calibre Database located?</b></summary>
-<br>
-
-By default, `lib-x` looks in `~/Calibre Library`. If your library is elsewhere, change the `CONFIG_CALIBRE_LIBRARY_PATH` variable in your config file (via `lib-x -e`).
-The script specifically looks for the `metadata.db` file in this directory to track modifications.
-
-</details>
-
-<details>
-<summary><b>How do I read EPUBs or PDFs in specific apps?</b></summary>
-<br>
-
-By default, `lib-x` uses your OS's default file opener (`xdg-open`, `open`, etc.). 
-If you want to enforce specific readers, use the `CONFIG_READER` variable formatted as `extension:command,extension2:command2`.
-
-Example: `CONFIG_READER="epub:zathura,pdf:evince,mobi:foliate"`
-
-</details>
-
-<details>
-<summary><b>Why are my book covers (image previews) not showing up?</b></summary>
-<br>
-
-Image previews require a few components to work together:
-
-1. Ensure you have enabled them in your config: `CONFIG_PREVIEW_ENABLE=true` and `CONFIG_PREVIEW_IMAGES_ENABLE=true`.
-2. Ensure you have a supported image renderer installed (e.g., `chafa`, `icat`, or `imgcat`).
-3. Set the correct renderer in your config: `CONFIG_PREVIEW_IMAGES_RENDERER="chafa"`.
-4. Ensure your terminal emulator actually supports image rendering. If it doesn't, `chafa` is highly recommended as it falls back to excellent ASCII/block character rendering.
-
-</details>
-
-<details>
-<summary><b>What is the `--shell` action in the Book Actions menu?</b></summary>
-<br>
-
-Selecting `Shell` from a book's action menu drops you into a subshell pre-loaded with all the data about that book. 
-
-Variables exported include:
-- `STATE_CURRENT_BOOK_TITLE` - Title of the selected book
-- `STATE_CURRENT_BOOK` - Raw JSON payload containing UUIDs, authors, formats, tags
-- `STATE_CURRENT_BOOKS` - Path to the current book list file
-- `STATE_CURRENT_CATEGORY` - Current category filter (if any)
-- `STATE_CURRENT` - Current state depth level
-- `CALIBRE_DB_JSON_FILE` - Path to the cached database
-- `CALIBRE_CATEGORIES_TSV_FILE` - Path to the cached categories file
-- `CLI_CURRENT_STATE_DIR` - Path to the current state directory
-- `CLI_NAME` - The CLI name (`lib-x`)
-
-This is incredibly powerful if you want to run custom scripts, write raw Calibre commands, or manipulate the book file manually without leaving `lib-x`. Use `jq` to parse the `$STATE_CURRENT_BOOK` payload.
-
-</details>
-
-<details>
-<summary><b>How does "Add Books from Folder" work with Yazi?</b></summary>
-<br>
-
-If you have `yazi` installed and set `CONFIG_FILE_EXPLORER="yazi"`, selecting "Add Books From Folder" (in the Miscellaneous menu) will launch `yazi`. 
-Navigate to the directory you want to import, press `ENTER`, and `lib-x` will automatically pass that directory to `calibredb add` along with any custom options you specify in the subsequent prompt.
-
-</details>
-
-<details>
-<summary><b>How do I customize the Nerd Font icons?</b></summary>
-<br>
-
-All icons are defined in the language variables (`TXT_ICON_MENU_MAIN_SEARCH`, `TXT_ICON_MENU_BOOK_ACTIONS_READ`, etc.). 
-If you don't like them or your terminal doesn't support Nerd Fonts, create a custom `.lang` extension in `~/.config/lib-x/extensions/langs/` and override these variables with empty strings or standard ASCII characters. Load it via `CONFIG_AUTOLOADED_EXTENSIONS`.
-
-</details>
-
-<details>
-<summary><b>Does lib-x work with Flatpak Calibre?</b></summary>
-<br>
-
-Yes. `lib-x` automatically detects Flatpak Calibre installations (the `com.calibre_ebook.calibre` Flatpak package). When detected, all Calibre commands (`calibredb`, `ebook-viewer`, `ebook-convert`, etc.) are executed through `flatpak run` transparently. No manual configuration is required.
-
-</details>
-
-<details>
-<summary><b>How does Full Text Search (FTS) work?</b></summary>
-<br>
-
-FTS uses Calibre's built-in full text search engine to index the content of your books. You must first enable and build the index from **Miscellaneous > Manage FTS Index**. Once indexed, you can search inside book contents from **Miscellaneous > Full Text Search**. The index is stored by Calibre alongside your library database. Note that indexing can be resource-intensive for large libraries.
-
-</details>
-
-<details>
-<summary><b>How do I prevent dropped books from showing in menus?</b></summary>
-<br>
-
-By default, `lib-x` automatically hides books in your "Dropped" list from all menus. This is controlled by the `CONFIG_FILTER_DROPPED` variable (default: `true`). To show dropped books in all menus, set `CONFIG_FILTER_DROPPED=false` in your config file.
-
-</details>
+- **Themes:** Create `langs/default.theme` to override the built-in Tokyo Night colors (defines `$THEME_HEADER_COLOR`, `$THEME_FZF_ICON_COLOR_PRIMARY`, etc.).
+- **Loading on demand:** Use `-x, --extension <file>` to source a specific extension for one run.
+- **Autoloading:** Add any custom extension script names to `CONFIG_AUTOLOADED_EXTENSIONS="custom.sh,other.sh"` (comma-separated) to have them sourced at runtime.
 
 ## Contribution
 

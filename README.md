@@ -109,7 +109,7 @@
 Ensure `~/.local/bin` exists and is added to your system's `$PATH`.
 
 ```bash
-curl -sL "https://github.com/Benexl/lib-x/releases/download/v0.5.0/lib-x" -o ~/.local/bin/lib-x
+curl -sL "https://raw.githubusercontent.com/Benexl/lib-x/main/lib-x" -o ~/.local/bin/lib-x
 chmod +x ~/.local/bin/lib-x
 ```
 

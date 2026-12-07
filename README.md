@@ -13,7 +13,9 @@
 
 </div>
 
-[lib-x demo](https://github.com/user-attachments/assets/placeholder-for-your-demo-video.webm)
+[fzf-demo.webm](https://github.com/user-attachments/assets/f14d7353-757a-4a14-943f-2ee09ddc69f3)
+
+[rofi-demo.webm](https://github.com/user-attachments/assets/5eee1bd6-1a0d-496a-8902-24d425a6f68c)
 
 ## Table of Contents
 
